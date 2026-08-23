@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robotech | DeepTech & EdTech Platform</title>
+    <meta name="description" content="Robotech is a pioneering DeepTech and EdTech platform in Egypt, localizing advanced hardware manufacturing and bridging theoretical engineering with industry needs.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter for English, Cairo for Arabic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        arabic: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        // Updated palette based on the logo (Black text, Yellow/Orange robot arm)
+                        primary: '#111827', // Gray 900 - Very dark gray/black for main text, matching the logo font
+                        secondary: '#F59E0B', // Amber 500 - Yellow/Orange matching the robot arm
+                        accent: '#3B82F6', // Blue 500 - Kept as a subtle accent color if needed, but secondary is main brand color now
+                        light: '#FFFFFF', // Pure white background to make the dark logo pop
+                        surface: '#F3F4F6', // Gray 100 - Slight off-white for sections like Footer and Navbar
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Base typography adjustments based on language direction */
+        html[dir="rtl"] body {
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        /* Custom Styles for gradients and hover effects */
+        .gradient-text {
+            /* Changed gradient to match the new amber/dark theme */
+            background: linear-gradient(to right, #F59E0B, #D97706);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero-bg {
+            /* Kept a dark overlay for the hero section to make white text readable, 
+               but we will adjust the hero section logic below if needed. */
+            background-image: linear-gradient(rgba(17, 24, 39, 0.85), rgba(17, 24, 39, 0.95)), url('https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Elements to toggle based on language */
+        .lang-ar { display: none; }
+        html[dir="rtl"] .lang-en { display: none; }
+        html[dir="rtl"] .lang-ar { display: block; }
+        html[dir="rtl"] span.lang-ar { display: inline; }
+        html[dir="rtl"] div.lang-ar { display: block; }
+        
+        /* Specific adjustments for RTL layout mirroring if needed */
+        html[dir="rtl"] .border-l-4 {
+            border-left-width: 0;
+            border-right-width: 4px;
+        }
+        html[dir="rtl"] .pl-4 {
+            padding-left: 0;
+            padding-right: 1rem;
+        }
+    </style>
+</head>
+<body class="font-sans bg-light text-primary antialiased overflow-x-hidden transition-all duration-300">
+
+    <!-- Navigation -->
+    <!-- CHANGED: Navbar background to white (bg-white/95), text to primary (dark) -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-sm border-b border-gray-200 transition-all duration-300 shadow-sm" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <!-- Kept the user's requested logo link -->
+                    <img src="https://www.robotechspace.com/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FDetailedLogo.f9079f0c.png&w=640&q=75" alt="Robotech Logo" class="h-12 w-auto object-contain">
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8 rtl:space-x-reverse">
+                    <!-- CHANGED: Link colors to dark gray, hover to the new secondary color (Amber/Yellow) -->
+                    <a href="#about" class="text-gray-600 hover:text-secondary transition-colors text-sm font-medium lang-en">About</a>
+                    <a href="#about" class="text-gray-600 hover:text-secondary transition-colors text-base font-medium lang-ar">عن الشركة</a>
+                    
+                    <a href="#solutions" class="text-gray-600 hover:text-secondary transition-colors text-sm font-medium lang-en">B2B Solutions</a>
+                    <a href="#solutions" class="text-gray-600 hover:text-secondary transition-colors text-base font-medium lang-ar">حلول الشركات</a>
+                    
+                    <a href="#academy" class="text-gray-600 hover:text-secondary transition-colors text-sm font-medium lang-en">Academy</a>
+                    <a href="#academy" class="text-gray-600 hover:text-secondary transition-colors text-base font-medium lang-ar">الأكاديمية</a>
+                    
+                    <a href="#impact" class="text-gray-600 hover:text-secondary transition-colors text-sm font-medium lang-en">Impact</a>
+                    <a href="#impact" class="text-gray-600 hover:text-secondary transition-colors text-base font-medium lang-ar">الأثر</a>
+                    
+                    <!-- Language Toggle Button -->
+                    <!-- CHANGED: Button styling to fit light navbar -->
+                    <button id="langToggleBtn" class="bg-surface text-primary border border-gray-300 hover:bg-gray-200 px-4 py-1.5 rounded-full transition-all text-sm font-semibold flex items-center gap-2">
+                        <i class="fa-solid fa-globe text-secondary"></i>
+                        <span class="lang-en font-arabic text-base">عربي</span>
+                        <span class="lang-ar font-sans text-sm">EN</span>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center gap-4">
+                    <!-- Mobile Lang Toggle -->
+                    <!-- CHANGED: Mobile toggle text color -->
+                    <button id="mobileLangToggleBtn" class="text-primary hover:text-secondary">
+                        <i class="fa-solid fa-globe"></i>
+                        <span class="lang-en font-arabic text-sm ml-1">عربي</span>
+                        <span class="lang-ar font-sans text-xs mr-1">EN</span>
+                    </button>
+                    <!-- CHANGED: Mobile menu button color -->
+                    <button id="mobile-menu-btn" class="text-primary hover:text-secondary focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <!-- CHANGED: Mobile menu background to white -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-200 shadow-md">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <!-- CHANGED: Mobile menu link colors -->
+                <a href="#about" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-secondary hover:bg-surface rounded-md lang-en">About</a>
+                <a href="#about" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-secondary hover:bg-surface rounded-md lang-ar">عن الشركة</a>
+                
+                <a href="#solutions" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-secondary hover:bg-surface rounded-md lang-en">B2B Solutions</a>
+                <a href="#solutions" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-secondary hover:bg-surface rounded-md lang-ar">حلول الشركات</a>
+                
+                <a href="#academy" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-secondary hover:bg-surface rounded-md lang-en">Academy</a>
+                <a href="#academy" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-secondary hover:bg-surface rounded-md lang-ar">الأكاديمية</a>
+                
+                <a href="#impact" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-secondary hover:bg-surface rounded-md lang-en">Impact</a>
+                <a href="#impact" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-secondary hover:bg-surface rounded-md lang-ar">الأثر</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg min-h-screen flex items-center justify-center pt-20 relative overflow-hidden">
+        <!-- Decorative elements -->
+        <div class="absolute top-1/4 left-10 w-64 h-64 bg-secondary/20 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-1/4 right-10 w-80 h-80 bg-accent/20 rounded-full blur-3xl"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            
+            <!-- English Content -->
+            <div class="lang-en">
+                <span class="inline-block py-1 px-3 rounded-full bg-secondary/20 text-secondary border border-secondary/30 text-sm font-semibold mb-6 animate-pulse">
+                    Pioneering DeepTech & EdTech in Egypt
+                </span>
+                <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6 leading-tight">
+                    Localizing Innovation, <br />
+                    <span class="gradient-text">Empowering the Future.</span>
+                </h1>
+                <p class="mt-4 text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto font-light mb-10 leading-relaxed">
+                    Bridging the gap between theoretical engineering and practical industry needs through homegrown hardware and accessible tech education.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                    <!-- CHANGED: Button styling to use the new amber secondary color -->
+                    <a href="#solutions" class="w-full sm:w-auto px-8 py-4 bg-secondary hover:bg-amber-600 text-white rounded-full font-semibold transition-colors text-lg flex items-center justify-center gap-2 shadow-lg shadow-secondary/30">
+                        <i class="fa-solid fa-cogs"></i> Explore B2B Solutions
+                    </a>
+                    <a href="#academy" class="w-full sm:w-auto px-8 py-4 bg-transparent border-2 border-white/20 text-white hover:bg-white/10 rounded-full font-semibold transition-colors text-lg flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-graduation-cap"></i> Join Academy
+                    </a>
+                </div>
+            </div>
+
+            <!-- Arabic Content -->
+            <div class="lang-ar">
+                <span class="inline-block py-1 px-4 rounded-full bg-secondary/20 text-secondary border border-secondary/30 text-sm font-semibold mb-6 animate-pulse">
+                    منصة رائدة في التكنولوجيا العميقة وتكنولوجيا التعليم
+                </span>
+                <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6 leading-tight">
+                    توطين الابتكار، <br />
+                    <span class="gradient-text">وتمكين المستقبل.</span>
+                </h1>
+                <p class="mt-4 text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto font-light mb-10 leading-relaxed">
+                    نسد الفجوة بين التعليم الهندسي النظري والاحتياجات العملية للصناعة من خلال أجهزة محلية الصنع وتعليم تقني متاح للجميع.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                    <!-- CHANGED: Button styling to use the new amber secondary color -->
+                    <a href="#solutions" class="w-full sm:w-auto px-8 py-4 bg-secondary hover:bg-amber-600 text-white rounded-full font-semibold transition-colors text-lg flex items-center justify-center gap-2 shadow-lg shadow-secondary/30">
+                        استكشف حلول الشركات <i class="fa-solid fa-cogs mr-2"></i>
+                    </a>
+                    <a href="#academy" class="w-full sm:w-auto px-8 py-4 bg-transparent border-2 border-white/20 text-white hover:bg-white/10 rounded-full font-semibold transition-colors text-lg flex items-center justify-center gap-2">
+                        انضم للأكاديمية <i class="fa-solid fa-graduation-cap mr-2"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#about" class="text-white/50 hover:text-white transition-colors">
+                <i class="fa-solid fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- About Text -->
+                <div>
+                    <!-- English -->
+                    <div class="lang-en">
+                        <h2 class="text-sm font-bold text-secondary uppercase tracking-wider mb-2">Who We Are</h2>
+                        <h3 class="text-3xl md:text-4xl font-bold text-primary mb-6">A 100% Online Digital Hub for Dual-Impact Operations.</h3>
+                        <p class="text-gray-600 text-lg mb-6 leading-relaxed">
+                            Our website serves as the primary digital hub for our 100% online operational model. It is strategically used to showcase our homegrown DeepTech and IoT solutions to potential corporate clients, directly contributing to securing 11 major B2B clients.
+                        </p>
+                        <p class="text-gray-600 text-lg mb-8 leading-relaxed">
+                            Furthermore, the platform facilitates seamless registration and course delivery serving over 3,000 trainees, while empowering our R&D team to manage operations remotely.
+                        </p>
+                    </div>
+
+                    <!-- Arabic -->
+                    <div class="lang-ar">
+                        <h2 class="text-sm font-bold text-secondary uppercase tracking-wider mb-2">من نحن</h2>
+                        <h3 class="text-3xl md:text-4xl font-bold text-primary mb-6">مركز رقمي رئيسي لنموذج عملنا القائم عبر الإنترنت بنسبة 100%.</h3>
+                        <p class="text-gray-600 text-lg mb-6 leading-relaxed">
+                            يعمل موقعنا الإلكتروني كمركز رقمي رئيسي لنموذج عملنا القائم عبر الإنترنت بنسبة 100%. يتم استخدامه استراتيجياً لعرض حلول التكنولوجيا العميقة (DeepTech) وإنترنت الأشياء (IoT) المحلية الخاصة بنا لعملاء الشركات المحتملين، مما ساهم مباشرة في تأمين 11 عميل رئيسي (B2B).
+                        </p>
+                        <p class="text-gray-600 text-lg mb-8 leading-relaxed">
+                            علاوة على ذلك، تُسهل المنصة عمليات التسجيل وتقديم الدورات التدريبية لخدمة أكثر من 3000 متدرب، مع تمكين فريق البحث والتطوير (R&D) الخاص بنا من إدارة العمليات بسلاسة عن بُعد.
+                        </p>
+                    </div>
+                    
+                    <!-- Stats / Highlights -->
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="border-l-4 border-secondary pl-4">
+                            <h4 class="text-3xl font-bold text-primary mb-1">11</h4>
+                            <p class="text-xs text-gray-500 font-medium lang-en">Major B2B Clients</p>
+                            <p class="text-xs text-gray-500 font-medium lang-ar">عميل رئيسي للشركات</p>
+                        </div>
+                        <div class="border-l-4 border-accent pl-4">
+                            <h4 class="text-3xl font-bold text-primary mb-1">3,000+</h4>
+                            <p class="text-xs text-gray-500 font-medium lang-en">Trainees Reached</p>
+                            <p class="text-xs text-gray-500 font-medium lang-ar">متدرب مستفيد</p>
+                        </div>
+                        <div class="border-l-4 border-blue-900 pl-4">
+                            <h4 class="text-3xl font-bold text-primary mb-1">100%</h4>
+                            <p class="text-xs text-gray-500 font-medium lang-en">Online Operations</p>
+                            <p class="text-xs text-gray-500 font-medium lang-ar">عمليات عبر الإنترنت</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                         <a href="https://www.robotechspace.com/about" target="_blank" class="inline-flex items-center gap-2 text-secondary font-semibold hover:text-blue-700 transition-colors">
+                            <span class="lang-en">Read full story on our official site</span>
+                            <span class="lang-ar">اقرأ القصة كاملة على موقعنا الرسمي</span>
+                            <i class="fa-solid fa-arrow-right rtl:rotate-180"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Image -->
+                <div class="relative">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-secondary to-accent rounded-3xl transform rotate-3 scale-105 opacity-20"></div>
+                    <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Robotech Engineering" class="relative rounded-3xl shadow-2xl object-cover h-96 w-full">
+                    <!-- Floating badge -->
+                    <div class="absolute -bottom-6 -left-6 rtl:-right-6 rtl:-left-auto bg-white p-6 rounded-2xl shadow-xl flex items-center gap-4">
+                        <div class="bg-primary text-white p-3 rounded-full">
+                            <i class="fa-solid fa-award text-2xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 font-bold uppercase lang-en">Honored By</p>
+                            <p class="text-sm font-bold text-primary lang-en">Cabinet of Egypt</p>
+                            
+                            <p class="text-xs text-gray-500 font-bold uppercase lang-ar">تم التكريم بواسطة</p>
+                            <p class="text-sm font-bold text-primary lang-ar">رئاسة مجلس الوزراء</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- B2B Solutions Section -->
+    <section id="solutions" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <!-- English -->
+                <div class="lang-en">
+                    <h2 class="text-sm font-bold text-secondary uppercase tracking-wider mb-2">B2B IoT & Automation</h2>
+                    <h3 class="text-3xl md:text-5xl font-bold text-primary mb-6">Modernizing National Infrastructure</h3>
+                    <p class="text-gray-600 text-lg">
+                        We provide government ministries and major factories with tailored, locally manufactured sensors and controllers, replacing expensive imported technologies with our high-margin DeepTech hardware.
+                    </p>
+                </div>
+                <!-- Arabic -->
+                <div class="lang-ar">
+                    <h2 class="text-sm font-bold text-secondary uppercase tracking-wider mb-2">حلول إنترنت الأشياء والأتمتة للشركات</h2>
+                    <h3 class="text-3xl md:text-5xl font-bold text-primary mb-6">تحديث البنية التحتية القومية</h3>
+                    <p class="text-gray-600 text-lg">
+                        نعرض أجهزة التكنولوجيا العميقة المحلية الخاصة بنا لتحديث البنية التحتية. نوفر للوزارات والمصانع الكبرى مستشعرات وأجهزة تحكم محلية الصنع تستبدل التكنولوجيا المستوردة باهظة الثمن.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg border border-gray-100 card-hover">
+                    <div class="w-14 h-14 bg-blue-50 text-secondary rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-water"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-primary mb-3 lang-en">Smart Water Management</h4>
+                    <h4 class="text-xl font-bold text-primary mb-3 lang-ar">إدارة المياه الذكية</h4>
+                    
+                    <p class="text-gray-600 mb-4 text-sm leading-relaxed lang-en">
+                        Cabinet-honored systems designed to optimize water usage, monitor quality, and secure critical water infrastructure using advanced IoT sensors.
+                    </p>
+                    <p class="text-gray-600 mb-4 text-sm leading-relaxed lang-ar">
+                        أنظمة حظيت بتكريم رئاسة مجلس الوزراء، مصممة لتحسين استخدام المياه ومراقبة جودتها وتأمين البنية التحتية الحيوية باستخدام مستشعرات إنترنت الأشياء.
+                    </p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg border border-gray-100 card-hover relative overflow-hidden">
+                    <div class="absolute top-0 right-0 rtl:left-0 rtl:right-auto bg-accent text-white text-xs font-bold px-3 py-1 rounded-bl-lg rtl:rounded-bl-none rtl:rounded-br-lg lang-en">High Margin</div>
+                    <div class="absolute top-0 right-0 rtl:left-0 rtl:right-auto bg-accent text-white text-xs font-bold px-3 py-1 rounded-bl-lg rtl:rounded-bl-none rtl:rounded-br-lg lang-ar">هامش ربح عالي</div>
+                    
+                    <div class="w-14 h-14 bg-green-50 text-accent rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-industry"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-primary mb-3 lang-en">Industrial Automation</h4>
+                    <h4 class="text-xl font-bold text-primary mb-3 lang-ar">الأتمتة الصناعية</h4>
+                    
+                    <p class="text-gray-600 mb-4 text-sm leading-relaxed lang-en">
+                        Custom-built controllers and automation systems that optimize manufacturing operations, reducing downtime and increasing efficiency for major factories.
+                    </p>
+                    <p class="text-gray-600 mb-4 text-sm leading-relaxed lang-ar">
+                        أجهزة تحكم وأنظمة أتمتة مصممة خصيصًا لتحسين عمليات التصنيع وتقليل وقت التوقف وزيادة الكفاءة للمصانع الكبرى.
+                    </p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg border border-gray-100 card-hover">
+                    <div class="w-14 h-14 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-network-wired"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-primary mb-3 lang-en">Local DeepTech Hardware</h4>
+                    <h4 class="text-xl font-bold text-primary mb-3 lang-ar">أجهزة تكنولوجيا عميقة محلية</h4>
+                    
+                    <p class="text-gray-600 mb-4 text-sm leading-relaxed lang-en">
+                        End-to-end design and manufacturing of specialized hardware solutions tailored to specific B2B needs, serving as direct replacements for costly imports.
+                    </p>
+                    <p class="text-gray-600 mb-4 text-sm leading-relaxed lang-ar">
+                        تصميم وتصنيع شامل لحلول الأجهزة المتخصصة المصممة لتلبية احتياجات الشركات، لتكون بدائل مباشرة وموثوقة للواردات المكلفة.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EdTech Academy Section -->
+    <section id="academy" class="py-24 bg-primary text-white relative overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#3B82F6 1px, transparent 1px); background-size: 30px 30px;"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="order-2 lg:order-1 relative">
+                    <div class="grid grid-cols-2 gap-4">
+                        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Students Learning" class="rounded-2xl shadow-lg w-full h-48 object-cover">
+                        <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Tech Community" class="rounded-2xl shadow-lg w-full h-48 object-cover mt-8">
+                    </div>
+                    <!-- Stats overlay -->
+                    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-secondary/90 backdrop-blur px-8 py-6 rounded-2xl text-center border border-white/20 shadow-2xl">
+                        <p class="text-4xl font-extrabold text-white mb-1">3,000+</p>
+                        <p class="text-sm text-blue-100 uppercase tracking-wide font-semibold lang-en">Trainees</p>
+                        <p class="text-sm text-blue-100 uppercase tracking-wide font-semibold lang-ar">متدرب</p>
+                    </div>
+                </div>
+                
+                <div class="order-1 lg:order-2">
+                    <!-- English -->
+                    <div class="lang-en">
+                        <h2 class="text-sm font-bold text-secondary uppercase tracking-wider mb-2">Robotech Academy (EdTech)</h2>
+                        <h3 class="text-3xl md:text-5xl font-bold mb-6">Bridging the Gap Through Education</h3>
+                        <p class="text-gray-300 text-lg mb-6 leading-relaxed">
+                            Hosting a comprehensive e-learning and community portal primarily targeting underserved regions like Upper Egypt and Sinai.
+                        </p>
+                        
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check-circle text-accent mt-1"></i>
+                                <span class="text-gray-300"><strong>Hands-on Tech Education:</strong> Practical courses turning theoretical knowledge into industry expertise.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check-circle text-accent mt-1"></i>
+                                <span class="text-gray-300"><strong>National Hackathons:</strong> Organizers of the "AI & Water-Tech Hackathon" in partnership with the Ministry of Water Resources.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check-circle text-accent mt-1"></i>
+                                <span class="text-gray-300"><strong>Startup Incubation:</strong> Transforming student graduation projects into viable, market-ready tech startups.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Arabic -->
+                    <div class="lang-ar">
+                        <h2 class="text-sm font-bold text-secondary uppercase tracking-wider mb-2">أكاديمية روبوتيك (تكنولوجيا التعليم)</h2>
+                        <h3 class="text-3xl md:text-5xl font-bold mb-6">سد الفجوة من خلال التعليم</h3>
+                        <p class="text-gray-300 text-lg mb-6 leading-relaxed">
+                            يستضيف الموقع بوابة شاملة للتعلم الإلكتروني والمجتمع التقني، مستهدفة بشكل أساسي المناطق المهمشة مثل صعيد مصر وسيناء.
+                        </p>
+                        
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check-circle text-accent mt-1"></i>
+                                <span class="text-gray-300"><strong>تعليم تقني عملي:</strong> دورات عملية تحول المعرفة النظرية إلى خبرة صناعية.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check-circle text-accent mt-1"></i>
+                                <span class="text-gray-300"><strong>هاكاثونات قومية:</strong> إدارة "هاكاثون الذكاء الاصطناعي وتكنولوجيا المياه" بالشراكة مع وزارة الموارد المائية.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check-circle text-accent mt-1"></i>
+                                <span class="text-gray-300"><strong>احتضان الشركات الناشئة:</strong> احتضان مشاريع التخرج للطلاب لتحويلها إلى شركات تكنولوجية ناشئة قابلة للحياة.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sustainable Impact Section -->
+    <section id="impact" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <!-- English -->
+                <div class="lang-en">
+                    <h2 class="text-sm font-bold text-secondary uppercase tracking-wider mb-2">Our Mission</h2>
+                    <h3 class="text-3xl md:text-4xl font-bold text-primary mb-6">Sustainable Impact & Remote Workforce</h3>
+                    <p class="text-gray-600 text-lg">
+                        Beyond client services, the platform is the operational backbone for our distributed R&D and tech instruction teams, driving forward our overarching goals aligned with SDGs.
+                    </p>
+                </div>
+                <!-- Arabic -->
+                <div class="lang-ar">
+                    <h2 class="text-sm font-bold text-accent uppercase tracking-wider mb-2">مهمتنا</h2>
+                    <h3 class="text-3xl md:text-4xl font-bold text-primary mb-6">الأثر المستدام وفريق العمل عن بُعد</h3>
+                    <p class="text-gray-600 text-lg">
+                        إلى جانب خدمات العملاء، تُعد المنصة العمود الفقري التشغيلي لفرق البحث والتطوير (R&D) والتدريب التقني الموزعة لدينا، لدفع أهدافنا الشاملة المتعلقة بالتنمية المستدامة.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- SDG 5 -->
+                <div class="bg-gray-50 rounded-2xl p-6 text-center border border-gray-100 card-hover">
+                    <img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-05.jpg" alt="SDG 5" class="w-20 h-20 mx-auto rounded-lg shadow-sm mb-4">
+                    <h4 class="font-bold text-primary mb-2 lang-en">Female Empowerment</h4>
+                    <h4 class="font-bold text-primary mb-2 lang-ar">تمكين المرأة</h4>
+                    
+                    <p class="text-sm text-gray-600 lang-en">Providing flexible, high-income remote jobs for female engineers.</p>
+                    <p class="text-sm text-gray-600 lang-ar">توفير وظائف مرنة وذات دخل مرتفع عن بُعد للمهندسات.</p>
+                </div>
+
+                <!-- SDG 4 -->
+                <div class="bg-gray-50 rounded-2xl p-6 text-center border border-gray-100 card-hover">
+                    <img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-04.jpg" alt="SDG 4" class="w-20 h-20 mx-auto rounded-lg shadow-sm mb-4">
+                    <h4 class="font-bold text-primary mb-2 lang-en">Quality Education</h4>
+                    <h4 class="font-bold text-primary mb-2 lang-ar">جودة التعليم</h4>
+                    
+                    <p class="text-sm text-gray-600 lang-en">Delivering accessible tech education to underserved regions.</p>
+                    <p class="text-sm text-gray-600 lang-ar">تقديم تعليم تقني متاح للمناطق المهمشة مثل الصعيد وسيناء.</p>
+                </div>
+
+                <!-- SDG 6 -->
+                <div class="bg-gray-50 rounded-2xl p-6 text-center border border-gray-100 card-hover">
+                    <img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-06.jpg" alt="SDG 6" class="w-20 h-20 mx-auto rounded-lg shadow-sm mb-4">
+                    <h4 class="font-bold text-primary mb-2 lang-en">Water Security</h4>
+                    <h4 class="font-bold text-primary mb-2 lang-ar">الأمن المائي</h4>
+                    
+                    <p class="text-sm text-gray-600 lang-en">Developing smart systems to optimize national water resources.</p>
+                    <p class="text-sm text-gray-600 lang-ar">تطوير أنظمة ذكية لإدارة وتحسين الموارد المائية القومية.</p>
+                </div>
+
+                <!-- SDG 9 -->
+                <div class="bg-gray-50 rounded-2xl p-6 text-center border border-gray-100 card-hover">
+                    <img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-09.jpg" alt="SDG 9" class="w-20 h-20 mx-auto rounded-lg shadow-sm mb-4">
+                    <h4 class="font-bold text-primary mb-2 lang-en">Local Innovation</h4>
+                    <h4 class="font-bold text-primary mb-2 lang-ar">الابتكار المحلي</h4>
+                    
+                    <p class="text-sm text-gray-600 lang-en">Building local DeepTech infrastructure to replace imports.</p>
+                    <p class="text-sm text-gray-600 lang-ar">توطين البنية التحتية للتكنولوجيا العميقة كبديل للواردات.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <!-- CHANGED: Footer background to a light gray surface color so the black logo is visible -->
+    <footer class="bg-surface pt-16 pb-8 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-3 mb-6">
+                        <img src="https://www.robotechspace.com/_next/image?url=%2F_next%2Fstatic%2Fmedia%2FDetailedLogo.f9079f0c.png&w=640&q=75" alt="Robotech Logo" class="h-14 w-auto object-contain">
+                    </div>
+                    <!-- CHANGED: Text colors in footer to darker shades for readability on light background -->
+                    <p class="text-gray-600 text-sm leading-relaxed max-w-sm mb-6 lang-en">
+                        Pioneering DeepTech and EdTech platform based in Egypt, localizing advanced hardware manufacturing and bridging the gap between education and industry.
+                    </p>
+                    <p class="text-gray-600 text-sm leading-relaxed max-w-sm mb-6 lang-ar">
+                        منصة رائدة في التكنولوجيا العميقة وتكنولوجيا التعليم مقرها مصر، تعمل على توطين تصنيع الأجهزة وسد الفجوة بين التعليم والصناعة.
+                    </p>
+                    
+                    <!-- Social Links -->
+                    <div class="flex space-x-4 rtl:space-x-reverse">
+                        <!-- CHANGED: Social icons to fit light theme -->
+                        <a href="https://www.linkedin.com/company/robotechspace/" target="_blank" class="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center text-primary hover:bg-secondary hover:text-white hover:border-transparent transition-all shadow-sm" title="LinkedIn">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+                        <a href="https://www.facebook.com/robotechspace/" target="_blank" class="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center text-primary hover:bg-secondary hover:text-white hover:border-transparent transition-all shadow-sm" title="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.robotechspace.com/about" target="_blank" class="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center text-primary hover:bg-secondary hover:text-white hover:border-transparent transition-all shadow-sm" title="Official Website">
+                            <i class="fa-solid fa-globe"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <!-- CHANGED: Header colors in footer -->
+                    <h4 class="text-primary font-bold mb-4 uppercase text-sm tracking-wider lang-en">Quick Links</h4>
+                    <h4 class="text-primary font-bold mb-4 uppercase text-sm tracking-wider lang-ar">روابط سريعة</h4>
+                    
+                    <ul class="space-y-2">
+                        <li>
+                            <!-- CHANGED: Link colors in footer -->
+                            <a href="#about" class="text-gray-600 hover:text-secondary text-sm transition-colors">
+                                <span class="lang-en">About Us</span><span class="lang-ar">عن الشركة</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#solutions" class="text-gray-600 hover:text-secondary text-sm transition-colors">
+                                <span class="lang-en">B2B Solutions</span><span class="lang-ar">حلول الشركات</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#academy" class="text-gray-600 hover:text-secondary text-sm transition-colors">
+                                <span class="lang-en">Academy Portal</span><span class="lang-ar">الأكاديمية</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <!-- CHANGED: Header colors in footer -->
+                    <h4 class="text-primary font-bold mb-4 uppercase text-sm tracking-wider lang-en">Contact</h4>
+                    <h4 class="text-primary font-bold mb-4 uppercase text-sm tracking-wider lang-ar">تواصل معنا</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3 text-gray-600 text-sm">
+                            <i class="fa-solid fa-envelope mt-1 text-secondary"></i>
+                            <span>ibrahem@robotechspace.com</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-600 text-sm">
+                            <i class="fa-solid fa-location-dot mt-1 text-secondary"></i>
+                            <span class="lang-en">Egypt</span><span class="lang-ar">مصر</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-300 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-500 text-sm">
+                    &copy; 2026 Robotech Platform.
+                    <span class="lang-en">All rights reserved.</span>
+                    <span class="lang-ar">جميع الحقوق محفوظة.</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Menu and Language Toggle -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            const navbar = document.getElementById('navbar');
+            
+            // Language Toggle Setup
+            const langBtn = document.getElementById('langToggleBtn');
+            const mobileLangBtn = document.getElementById('mobileLangToggleBtn');
+            const htmlTag = document.documentElement;
+            
+            // Function to toggle language
+            const toggleLanguage = () => {
+                if (htmlTag.getAttribute('dir') === 'ltr') {
+                    htmlTag.setAttribute('dir', 'rtl');
+                    htmlTag.setAttribute('lang', 'ar');
+                    localStorage.setItem('robotech-lang', 'ar');
+                } else {
+                    htmlTag.setAttribute('dir', 'ltr');
+                    htmlTag.setAttribute('lang', 'en');
+                    localStorage.setItem('robotech-lang', 'en');
+                }
+            };
+
+            // Event listeners for language buttons
+            langBtn.addEventListener('click', toggleLanguage);
+            mobileLangBtn.addEventListener('click', toggleLanguage);
+
+            // Check saved language preference on load
+            const savedLang = localStorage.getItem('robotech-lang');
+            if (savedLang === 'ar') {
+                htmlTag.setAttribute('dir', 'rtl');
+                htmlTag.setAttribute('lang', 'ar');
+            }
+
+            // Toggle mobile menu
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+
+            // Close mobile menu on link click
+            const mobileLinks = menu.querySelectorAll('a');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.add('hidden');
+                });
+            });
+
+            // Change navbar style on scroll
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 10) {
+                    // CHANGED: Navbar scroll behavior for light theme
+                    navbar.classList.add('shadow-md', 'bg-white');
+                    navbar.classList.remove('bg-white/95', 'shadow-sm');
+                } else {
+                    navbar.classList.remove('shadow-md', 'bg-white');
+                    navbar.classList.add('bg-white/95', 'shadow-sm');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
